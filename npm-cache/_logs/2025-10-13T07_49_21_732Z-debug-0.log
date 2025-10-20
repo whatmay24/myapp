@@ -1,0 +1,165 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.3
+2 info using node@v22.19.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:D:\桌面\myapp\.npmrc
+5 silly config load:file:C:\Users\雪竹\.npmrc
+6 silly config load:file:D:\桌面\myapp\npm-global\etc\npmrc
+7 verbose title npm install express node-fetch pdfkit pptxgenjs axios
+8 verbose argv "install" "express" "node-fetch" "pdfkit" "pptxgenjs" "axios"
+9 verbose logfile logs-max:10 dir:D:\桌面\myapp\npm-cache\_logs\2025-10-13T07_49_21_732Z-
+10 verbose logfile D:\桌面\myapp\npm-cache\_logs\2025-10-13T07_49_21_732Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 silly idealTree buildDeps
+14 silly fetch manifest axios@^1.12.2
+15 silly packumentCache full:https://registry.npmjs.org/axios cache-miss
+16 http fetch GET 200 https://registry.npmjs.org/axios 1715ms (cache miss)
+17 silly packumentCache full:https://registry.npmjs.org/axios set size:undefined disposed:false
+18 silly fetch manifest express@^5.1.0
+19 silly packumentCache full:https://registry.npmjs.org/express cache-miss
+20 http fetch GET 200 https://registry.npmjs.org/express 688ms (cache miss)
+21 silly packumentCache full:https://registry.npmjs.org/express set size:undefined disposed:false
+22 silly fetch manifest node-fetch@^3.3.2
+23 silly packumentCache full:https://registry.npmjs.org/node-fetch cache-miss
+24 http fetch GET 200 https://registry.npmjs.org/node-fetch 544ms (cache miss)
+25 silly packumentCache full:https://registry.npmjs.org/node-fetch set size:undefined disposed:false
+26 silly fetch manifest pdfkit@^0.17.2
+27 silly packumentCache full:https://registry.npmjs.org/pdfkit cache-miss
+28 http fetch GET 200 https://registry.npmjs.org/pdfkit 336ms (cache miss)
+29 silly packumentCache full:https://registry.npmjs.org/pdfkit set size:undefined disposed:false
+30 silly fetch manifest pptxgenjs@^4.0.1
+31 silly packumentCache full:https://registry.npmjs.org/pptxgenjs cache-miss
+32 http fetch GET 200 https://registry.npmjs.org/pptxgenjs 398ms (cache miss)
+33 silly packumentCache full:https://registry.npmjs.org/pptxgenjs set size:undefined disposed:false
+34 silly placeDep ROOT axios@1.12.2 REPLACE for: myapp@1.0.0 want: ^1.12.2
+35 silly placeDep ROOT express@5.1.0 REPLACE for: myapp@1.0.0 want: ^5.1.0
+36 silly placeDep ROOT node-fetch@3.3.2 REPLACE for: myapp@1.0.0 want: ^3.3.2
+37 silly placeDep ROOT pdfkit@0.17.2 REPLACE for: myapp@1.0.0 want: ^0.17.2
+38 silly placeDep ROOT pptxgenjs@4.0.1 REPLACE for: myapp@1.0.0 want: ^4.0.1
+39 silly reify moves {}
+40 silly audit bulk request {
+40 silly audit   '@swc/helpers': [ '0.5.17' ],
+40 silly audit   '@types/node': [ '22.18.10' ],
+40 silly audit   accepts: [ '2.0.0' ],
+40 silly audit   asynckit: [ '0.4.0' ],
+40 silly audit   'base64-js': [ '1.5.1', '0.0.8' ],
+40 silly audit   'body-parser': [ '2.2.0' ],
+40 silly audit   brotli: [ '1.3.3' ],
+40 silly audit   bytes: [ '3.1.2' ],
+40 silly audit   'call-bind-apply-helpers': [ '1.0.2' ],
+40 silly audit   'call-bound': [ '1.0.4' ],
+40 silly audit   clone: [ '2.1.2' ],
+40 silly audit   'combined-stream': [ '1.0.8' ],
+40 silly audit   'content-disposition': [ '1.0.0' ],
+40 silly audit   'content-type': [ '1.0.5' ],
+40 silly audit   cookie: [ '0.7.2' ],
+40 silly audit   'cookie-signature': [ '1.2.2' ],
+40 silly audit   'core-util-is': [ '1.0.3' ],
+40 silly audit   'crypto-js': [ '4.2.0' ],
+40 silly audit   'data-uri-to-buffer': [ '4.0.1' ],
+40 silly audit   debug: [ '4.4.3' ],
+40 silly audit   'delayed-stream': [ '1.0.0' ],
+40 silly audit   depd: [ '2.0.0' ],
+40 silly audit   dfa: [ '1.2.0' ],
+40 silly audit   'dunder-proto': [ '1.0.1' ],
+40 silly audit   'ee-first': [ '1.1.1' ],
+40 silly audit   encodeurl: [ '2.0.0' ],
+40 silly audit   'es-define-property': [ '1.0.1' ],
+40 silly audit   'es-errors': [ '1.3.0' ],
+40 silly audit   'es-object-atoms': [ '1.1.1' ],
+40 silly audit   'es-set-tostringtag': [ '2.1.0' ],
+40 silly audit   'escape-html': [ '1.0.3' ],
+40 silly audit   etag: [ '1.8.1' ],
+40 silly audit   'fast-deep-equal': [ '3.1.3' ],
+40 silly audit   'fetch-blob': [ '3.2.0' ],
+40 silly audit   finalhandler: [ '2.1.0' ],
+40 silly audit   'follow-redirects': [ '1.15.11' ],
+40 silly audit   fontkit: [ '2.0.4' ],
+40 silly audit   'form-data': [ '4.0.4' ],
+40 silly audit   'mime-db': [ '1.52.0', '1.54.0' ],
+40 silly audit   'mime-types': [ '2.1.35', '3.0.1' ],
+40 silly audit   'formdata-polyfill': [ '4.0.10' ],
+40 silly audit   forwarded: [ '0.2.0' ],
+40 silly audit   fresh: [ '2.0.0' ],
+40 silly audit   'function-bind': [ '1.1.2' ],
+40 silly audit   'get-intrinsic': [ '1.3.0' ],
+40 silly audit   'get-proto': [ '1.0.1' ],
+40 silly audit   gopd: [ '1.2.0' ],
+40 silly audit   'has-symbols': [ '1.1.0' ],
+40 silly audit   'has-tostringtag': [ '1.0.2' ],
+40 silly audit   hasown: [ '2.0.2' ],
+40 silly audit   'http-errors': [ '2.0.0' ],
+40 silly audit   statuses: [ '2.0.1', '2.0.2' ],
+40 silly audit   https: [ '1.0.0' ],
+40 silly audit   'iconv-lite': [ '0.6.3', '0.7.0' ],
+40 silly audit   'image-size': [ '1.2.1' ],
+40 silly audit   immediate: [ '3.0.6' ],
+40 silly audit   inherits: [ '2.0.4' ],
+40 silly audit   'ipaddr.js': [ '1.9.1' ],
+40 silly audit   'is-promise': [ '4.0.0' ],
+40 silly audit   isarray: [ '1.0.0' ],
+40 silly audit   'jpeg-exif': [ '1.1.4' ],
+40 silly audit   jszip: [ '3.10.1' ],
+40 silly audit   lie: [ '3.3.0' ],
+40 silly audit   linebreak: [ '1.1.0' ],
+40 silly audit   'math-intrinsics': [ '1.1.0' ],
+40 silly audit   'media-typer': [ '1.1.0' ],
+40 silly audit   'merge-descriptors': [ '2.0.0' ],
+40 silly audit   ms: [ '2.1.3' ],
+40 silly audit   negotiator: [ '1.0.0' ],
+40 silly audit   'node-domexception': [ '1.0.0' ],
+40 silly audit   'object-inspect': [ '1.13.4' ],
+40 silly audit   'on-finished': [ '2.4.1' ],
+40 silly audit   once: [ '1.4.0' ],
+40 silly audit   pako: [ '1.0.11', '0.2.9' ],
+40 silly audit   parseurl: [ '1.3.3' ],
+40 silly audit   'path-to-regexp': [ '8.3.0' ],
+40 silly audit   'png-js': [ '1.0.0' ],
+40 silly audit   'process-nextick-args': [ '2.0.1' ],
+40 silly audit   'proxy-addr': [ '2.0.7' ],
+40 silly audit   'proxy-from-env': [ '1.1.0' ],
+40 silly audit   qs: [ '6.14.0' ],
+40 silly audit   queue: [ '6.0.2' ],
+40 silly audit   'range-parser': [ '1.2.1' ],
+40 silly audit   'raw-body': [ '3.0.1' ],
+40 silly audit   'readable-stream': [ '2.3.8' ],
+40 silly audit   'safe-buffer': [ '5.1.2', '5.2.1' ],
+40 silly audit   restructure: [ '3.0.2' ],
+40 silly audit   router: [ '2.2.0' ],
+40 silly audit   'safer-buffer': [ '2.1.2' ],
+40 silly audit   send: [ '1.2.0' ],
+40 silly audit   'serve-static': [ '2.2.0' ],
+40 silly audit   setimmediate: [ '1.0.5' ],
+40 silly audit   setprototypeof: [ '1.2.0' ],
+40 silly audit   'side-channel': [ '1.1.0' ],
+40 silly audit   'side-channel-list': [ '1.0.0' ],
+40 silly audit   'side-channel-map': [ '1.0.1' ],
+40 silly audit   'side-channel-weakmap': [ '1.0.2' ],
+40 silly audit   string_decoder: [ '1.1.1' ],
+40 silly audit   'tiny-inflate': [ '1.0.3' ],
+40 silly audit   toidentifier: [ '1.0.1' ],
+40 silly audit   tslib: [ '2.8.1' ],
+40 silly audit   'type-is': [ '2.0.1' ],
+40 silly audit   'undici-types': [ '6.21.0' ],
+40 silly audit   'unicode-properties': [ '1.4.1' ],
+40 silly audit   'unicode-trie': [ '2.0.0' ],
+40 silly audit   unpipe: [ '1.0.0' ],
+40 silly audit   'util-deprecate': [ '1.0.2' ],
+40 silly audit   vary: [ '1.1.2' ],
+40 silly audit   'web-streams-polyfill': [ '3.3.3' ],
+40 silly audit   wrappy: [ '1.0.2' ],
+40 silly audit   axios: [ '1.12.2' ],
+40 silly audit   express: [ '5.1.0' ],
+40 silly audit   'node-fetch': [ '3.3.2' ],
+40 silly audit   pdfkit: [ '0.17.2' ],
+40 silly audit   pptxgenjs: [ '4.0.1' ]
+40 silly audit }
+41 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 318ms
+42 silly audit report {}
+43 verbose cwd D:\桌面\myapp
+44 verbose os Windows_NT 10.0.26100
+45 verbose node v22.19.0
+46 verbose npm  v10.9.3
+47 verbose exit 0
+48 info ok

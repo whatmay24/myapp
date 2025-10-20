@@ -1,0 +1,1098 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智析 - 业务智能分析平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        // Tailwind配置（科技感主题）
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#0FC6C2',
+                        dark: '#1D2939',
+                        light: '#F9FAFB',
+                        neutral: '#475467'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 20px rgba(0, 0, 0, 0.08)',
+                        'card-hover': '0 8px 30px rgba(22, 93, 255, 0.12)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .card-transition {
+                transition: all 0.3s ease;
+            }
+            .embed-container {
+                min-height: 500px;
+                height: calc(100vh - 300px);
+                max-height: 700px;
+            }
+            .feature-icon {
+                width: 48px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 12px;
+            }
+            .step {
+                position: relative;
+                padding-left: 30px;
+                padding-bottom: 15px;
+                color: #94a3b8;
+            }
+            .step::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 5px;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background-color: #e2e8f0;
+                transition: all 0.3s ease;
+            }
+            .step::after {
+                content: '';
+                position: absolute;
+                left: 7px;
+                top: 21px;
+                width: 2px;
+                height: calc(100% - 10px);
+                background-color: #e2e8f0;
+            }
+            .step:last-child::after {
+                display: none;
+            }
+            .step.active {
+                color: #165DFF;
+                font-weight: 500;
+            }
+            .step.active::before {
+                background-color: #165DFF;
+                border: 4px solid #dbeafe;
+            }
+            .step.completed::before {
+                background-color: #10b981;
+                border-color: #dcfce7;
+                content: '✓';
+                color: white;
+                font-size: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+    </style>
+    <!-- 引入Inter字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="font-inter bg-light text-dark">
+    <!-- 顶部导航栏（固定） -->
+    <header class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+                        <i class="fa fa-line-chart text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-dark">智析</span>
+                </a>
+
+                <!-- 桌面端导航 -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-dark font-medium hover:text-primary transition-colors">首页</a>
+                    <a href="#solutions" class="text-neutral font-medium hover:text-primary transition-colors">解决方案</a>
+                    <a href="#features" class="text-neutral font-medium hover:text-primary transition-colors">功能介绍</a>
+                    <a href="#parameters" class="text-neutral font-medium hover:text-primary transition-colors">参数配置</a>
+                    <a href="#agent" class="text-neutral font-medium hover:text-primary transition-colors">智能体交互</a>
+                    <a href="#contact" class="text-neutral font-medium hover:text-primary transition-colors">联系我们</a>
+                </nav>
+
+                <!-- 移动端菜单按钮 -->
+                <button id="menuBtn" class="md:hidden text-dark hover:text-primary focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden bg-white shadow-lg absolute w-full left-0 top-full transform -translate-y-full opacity-0 invisible transition-all duration-300">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="#home" class="block py-2 text-dark font-medium hover:text-primary transition-colors">首页</a>
+                <a href="#solutions" class="block py-2 text-neutral font-medium hover:text-primary transition-colors">解决方案</a>
+                <a href="#features" class="block py-2 text-neutral font-medium hover:text-primary transition-colors">功能介绍</a>
+                <a href="#parameters" class="block py-2 text-neutral font-medium hover:text-primary transition-colors">参数配置</a>
+                <a href="#agent" class="block py-2 text-neutral font-medium hover:text-primary transition-colors">智能体交互</a>
+                <a href="#contact" class="block py-2 text-neutral font-medium hover:text-primary transition-colors">联系我们</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-16 md:pt-20">
+        <!-- 1. Banner区域 -->
+        <section id="home" class="relative bg-gradient-to-br from-primary/5 to-secondary/5 py-16 md:py-24 overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
+                    <div class="max-w-3xl">
+                        <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight mb-6">
+                            用<span class="bg-gradient-to-r from-primary to-secondary text-gradient">AI驱动</span>的业务分析
+                            <br>解锁增长新可能
+                        </h1>
+                        <p class="text-[clamp(1rem,2vw,1.25rem)] text-neutral mb-8">
+                            我们的智能体能够自动完成市场分析、风险评估、趋势预测和策略生成，
+                            为您的业务决策提供全方位智能支持，让复杂分析变得简单高效。
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#parameters" class="bg-primary hover:bg-primary/90 text-white font-medium px-8 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+                                <i class="fa fa-cogs"></i> 配置分析参数
+                            </a>
+                            <a href="#features" class="bg-white border border-gray-200 hover:border-primary text-dark font-medium px-8 py-3 rounded-lg shadow hover:shadow-md transition-all flex items-center justify-center gap-2">
+                                <i class="fa fa-book"></i> 了解功能详情
+                            </a>
+                        </div>
+
+                        <!-- 信任标志 -->
+                        <div class="mt-12">
+                            <p class="text-sm text-neutral mb-4">受到行业领先企业的信任</p>
+                            <div class="flex flex-wrap gap-8 items-center opacity-70">
+                                <div class="text-dark/60 font-semibold">企业A</div>
+                                <div class="text-dark/60 font-semibold">企业B</div>
+                                <div class="text-dark/60 font-semibold">企业C</div>
+                                <div class="text-dark/60 font-semibold">企业D</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 主视觉图 -->
+                    <div class="w-full lg:w-1/2">
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-transform">
+                            <img src="https://picsum.photos/id/180/800/600" alt="业务数据分析仪表盘展示" class="w-full h-auto">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end">
+                                <div class="p-6 text-white">
+                                    <p class="font-medium">智能分析仪表盘</p>
+                                    <p class="text-sm opacity-90">实时数据可视化与洞察展示</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 背景装饰 -->
+            <div class="absolute top-20 right-10 w-64 h-64 bg-primary/5 rounded-full filter blur-3xl"></div>
+            <div class="absolute bottom-10 left-10 w-80 h-80 bg-secondary/5 rounded-full filter blur-3xl"></div>
+        </section>
+
+        <!-- 2. 智能体核心能力展示 -->
+        <section class="py-16 md:py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">智能体核心能力</h2>
+                    <p class="text-neutral max-w-2xl mx-auto">我们的AI智能体具备四大核心功能，从市场评估到策略生成，提供全流程支持</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- 能力卡片1 -->
+                    <div class="bg-light rounded-xl shadow-card hover:shadow-card-hover p-6 card-transition group">
+                        <div class="feature-icon bg-primary/10 text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i class="fa fa-shield text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">风险评估</h3>
+                        <p class="text-neutral">对市场政策、技术壁垒、供应链及合规性进行全面评估，生成综合准入评分</p>
+                    </div>
+
+                    <!-- 能力卡片2 -->
+                    <div class="bg-light rounded-xl shadow-card hover:shadow-card-hover p-6 card-transition group">
+                        <div class="feature-icon bg-primary/10 text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i class="fa fa-dashboard text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">动态监测</h3>
+                        <p class="text-neutral">实时跟踪市场销量、价格波动、用户舆情与消费者行为，提供可视化报告</p>
+                    </div>
+
+                    <!-- 能力卡片3 -->
+                    <div class="bg-light rounded-xl shadow-card hover:shadow-card-hover p-6 card-transition group">
+                        <div class="feature-icon bg-primary/10 text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i class="fa fa-line-chart text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">趋势预测</h3>
+                        <p class="text-neutral">融合时间序列分析与机器学习算法，精准预测市场需求变化与功能偏好趋势</p>
+                    </div>
+
+                    <!-- 能力卡片4 -->
+                    <div class="bg-light rounded-xl shadow-card hover:shadow-card-hover p-6 card-transition group">
+                        <div class="feature-icon bg-primary/10 text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <i class="fa fa-lightbulb-o text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">策略生成</h3>
+                        <p class="text-neutral">基于分析结果，自动生成市场进入、产品优化与营销推广等可执行方案</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 功能介绍模块 -->
+        <section id="features" class="py-16 md:py-20 bg-gradient-to-b from-white to-light">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">核心功能模块</h2>
+                    <p class="text-neutral max-w-2xl mx-auto">点击模块可展开查看详细功能</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- 3.1 数据监测模块 -->
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden card-transition">
+                        <div class="feature-header flex justify-between items-center p-6 cursor-pointer" data-target="dataMonitor">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                    <i class="fa fa-bar-chart text-primary text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">📊 数据监测模块</h3>
+                            </div>
+                            <i class="fa fa-chevron-down text-neutral transition-transform duration-300" id="dataMonitorIcon"></i>
+                        </div>
+                        <div class="feature-content px-6 pb-6 hidden" id="dataMonitorContent">
+                            <div class="flex flex-col md:flex-row gap-6 pt-2">
+                                <div class="flex-1">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-tags text-primary/70"></i> 销量监测
+                                            </h4>
+                                            <p class="text-sm text-neutral">实时跟踪各渠道销量数据，支持按时间、区域、产品维度拆分</p>
+                                        </div>
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-money text-primary/70"></i> 价格监测
+                                            </h4>
+                                            <p class="text-sm text-neutral">监控竞品价格波动，设置价格预警，优化自身定价策略</p>
+                                        </div>
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-comments text-primary/70"></i> 舆情监测
+                                            </h4>
+                                            <p class="text-sm text-neutral">抓取社交媒体、电商平台评论，分析用户情感倾向与需求痛点</p>
+                                        </div>
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-users text-primary/70"></i> 消费者行为
+                                            </h4>
+                                            <p class="text-sm text-neutral">分析用户浏览、购买、复购行为，构建用户画像与消费路径</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="md:w-1/3">
+                                    <img src="https://picsum.photos/id/201/400/300" alt="数据监测仪表盘" class="w-full h-auto rounded-lg shadow-sm">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3.2 市场洞察模块 -->
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden card-transition">
+                        <div class="feature-header flex justify-between items-center p-6 cursor-pointer" data-target="marketInsight">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center">
+                                    <i class="fa fa-search text-secondary text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">🔍 市场洞察模块</h3>
+                            </div>
+                            <i class="fa fa-chevron-down text-neutral transition-transform duration-300" id="marketInsightIcon"></i>
+                        </div>
+                        <div class="feature-content px-6 pb-6 hidden" id="marketInsightContent">
+                            <div class="flex flex-col md:flex-row gap-6 pt-2">
+                                <div class="flex-1">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-line-chart text-secondary/70"></i> 趋势预测
+                                            </h4>
+                                            <p class="text-sm text-neutral">基于历史数据与市场变量，预测行业发展趋势与需求变化</p>
+                                        </div>
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-exclamation-triangle text-secondary/70"></i> 风险分析
+                                            </h4>
+                                            <p class="text-sm text-neutral">识别市场竞争、政策变化、供应链等潜在风险，提供应对建议</p>
+                                        </div>
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-lightbulb-o text-secondary/70"></i> 跨界机会
+                                            </h4>
+                                            <p class="text-sm text-neutral">挖掘跨行业、跨品类的市场机会，助力业务多元化拓展</p>
+                                        </div>
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-bullseye text-secondary/70"></i> 精准定位
+                                            </h4>
+                                            <p class="text-sm text-neutral">分析目标客群特征，优化市场定位与产品差异化策略</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="md:w-1/3">
+                                    <img src="https://picsum.photos/id/160/400/300" alt="市场洞察分析图" class="w-full h-auto rounded-lg shadow-sm">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3.3 报告展示模块 -->
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden card-transition">
+                        <div class="feature-header flex justify-between items-center p-6 cursor-pointer" data-target="reportShow">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                    <i class="fa fa-file-text-o text-primary text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">📑 报告展示模块</h3>
+                            </div>
+                            <i class="fa fa-chevron-down text-neutral transition-transform duration-300" id="reportShowIcon"></i>
+                        </div>
+                        <div class="feature-content px-6 pb-6 hidden" id="reportShowContent">
+                            <div class="flex flex-col md:flex-row gap-6 pt-2">
+                                <div class="flex-1">
+                                    <div class="space-y-4">
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-file-pdf-o text-primary/70"></i> 多格式导出
+                                            </h4>
+                                            <p class="text-sm text-neutral">支持PDF、Word、Excel等多种格式导出，满足不同场景需求</p>
+                                        </div>
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-cog text-primary/70"></i> 定制化报告
+                                            </h4>
+                                            <p class="text-sm text-neutral">根据业务需求自定义报告内容、图表类型与数据维度</p>
+                                        </div>
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-share-alt text-primary/70"></i> 一键分享
+                                            </h4>
+                                            <p class="text-sm text-neutral">支持通过邮件、链接等方式快速分享报告，方便团队协作</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="md:w-1/3 flex items-center justify-center">
+                                    <div class="bg-white border border-gray-200 rounded-lg shadow-md p-1 transform rotate-3 hover:rotate-0 transition-transform">
+                                        <img src="https://picsum.photos/id/24/400/500" alt="报告示例展示" class="w-full h-auto rounded">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3.4 AI智能体交互模块 -->
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden card-transition">
+                        <div class="feature-header flex justify-between items-center p-6 cursor-pointer" data-target="aiAgent">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center">
+                                    <i class="fa fa-robot text-secondary text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">🤖 AI智能体交互模块</h3>
+                            </div>
+                            <i class="fa fa-chevron-down text-neutral transition-transform duration-300" id="aiAgentIcon"></i>
+                        </div>
+                        <div class="feature-content px-6 pb-6 hidden" id="aiAgentContent">
+                            <div class="flex flex-col md:flex-row gap-6 pt-2">
+                                <div class="flex-1">
+                                    <div class="space-y-4">
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-comments-o text-secondary/70"></i> 自然语言交互
+                                            </h4>
+                                            <p class="text-sm text-neutral">用日常语言提问，智能体理解并提供精准分析与建议</p>
+                                        </div>
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-refresh text-secondary/70"></i> 上下文对话
+                                            </h4>
+                                            <p class="text-sm text-neutral">智能体记住对话历史，支持多轮深入交流与分析探讨</p>
+                                        </div>
+                                        <div class="p-4 bg-light rounded-lg">
+                                            <h4 class="font-semibold mb-2 flex items-center gap-2">
+                                                <i class="fa fa-magic text-secondary/70"></i> 智能决策支持
+                                            </h4>
+                                            <p class="text-sm text-neutral">基于分析自动生成可执行策略，回答业务决策相关问题</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="md:w-1/3">
+                                    <img src="https://picsum.photos/id/119/400/300" alt="AI智能体交互界面" class="w-full h-auto rounded-lg shadow-sm">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 参数配置与分析流程区 -->
+        <section id="parameters" class="py-16 md:py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">配置分析参数</h2>
+                    <p class="text-neutral max-w-2xl mx-auto">填写业务信息，智能体将基于您的具体情况生成定制化分析报告</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto bg-light rounded-2xl shadow-lg overflow-hidden">
+                    <!-- 1. 输入收集区 -->
+                    <div class="input-section p-6 md:p-8 border-b border-gray-200">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                            <i class="fa fa-list-alt text-primary"></i> 业务信息填写
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- 业务阶段选择 -->
+                            <div class="form-group">
+                                <label for="business-stage" class="block text-sm font-medium text-gray-700 mb-2">业务阶段</label>
+                                <select id="business-stage" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                                    <option value="startup">初创期</option>
+                                    <option value="growth" selected>成长期</option>
+                                    <option value="mature">成熟期</option>
+                                </select>
+                            </div>
+                            
+                            <!-- 行业选择 -->
+                            <div class="form-group">
+                                <label for="industry-select" class="block text-sm font-medium text-gray-700 mb-2">所属行业</label>
+                                <select id="industry-select" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                                    <option value="consumer-electronics">消费电子</option>
+                                    <option value="apparel">服饰鞋帽</option>
+                                    <option value="home-goods">家居用品</option>
+                                    <option value="beauty">美妆个护</option>
+                                    <option value="food">食品饮料</option>
+                                    <option value="other">其他行业</option>
+                                </select>
+                            </div>
+                            
+                            <!-- 目标地区选择 -->
+                            <div class="form-group">
+                                <label for="region-select" class="block text-sm font-medium text-gray-700 mb-2">目标地区</label>
+                                <select id="region-select" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
+                                    <option value="north-america">北美</option>
+                                    <option value="europe">欧洲</option>
+                                    <option value="asia">亚洲</option>
+                                    <option value="oceania">大洋洲</option>
+                                    <option value="south-america">南美</option>
+                                    <option value="africa">非洲</option>
+                                </select>
+                            </div>
+                            
+                            <!-- 目标产品 -->
+                            <div class="form-group">
+                                <label for="target-products" class="block text-sm font-medium text-gray-700 mb-2">目标产品</label>
+                                <input type="text" id="target-products" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="例如：无线蓝牙耳机、智能手表">
+                            </div>
+                            
+                            <!-- 目标市场（多选） -->
+                            <div class="form-group md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">重点关注市场</label>
+                                <div class="flex flex-wrap gap-4">
+                                    <label class="inline-flex items-center gap-2">
+                                        <input type="checkbox" name="target-market" value="usa" class="rounded text-primary focus:ring-primary"> 美国
+                                    </label>
+                                    <label class="inline-flex items-center gap-2">
+                                        <input type="checkbox" name="target-market" value="canada" class="rounded text-primary focus:ring-primary"> 加拿大
+                                    </label>
+                                    <label class="inline-flex items-center gap-2">
+                                        <input type="checkbox" name="target-market" value="eu" class="rounded text-primary focus:ring-primary"> 欧洲
+                                    </label>
+                                    <label class="inline-flex items-center gap-2">
+                                        <input type="checkbox" name="target-market" value="jp" class="rounded text-primary focus:ring-primary"> 日本
+                                    </label>
+                                    <label class="inline-flex items-center gap-2">
+                                        <input type="checkbox" name="target-market" value="cn" class="rounded text-primary focus:ring-primary"> 中国
+                                    </label>
+                                    <label class="inline-flex items-center gap-2">
+                                        <input type="checkbox" name="target-market" value="au" class="rounded text-primary focus:ring-primary"> 澳大利亚
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- 企业优势 -->
+                            <div class="form-group md:col-span-2">
+                                <label for="strengths" class="block text-sm font-medium text-gray-700 mb-2">企业优势与核心竞争力</label>
+                                <textarea id="strengths" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请描述您的产品或服务的核心优势、技术壁垒、资源优势等"></textarea>
+                            </div>
+                            
+                            <!-- 企业劣势 -->
+                            <div class="form-group md:col-span-2">
+                                <label for="weaknesses" class="block text-sm font-medium text-gray-700 mb-2">面临的挑战与劣势</label>
+                                <textarea id="weaknesses" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请描述您在市场竞争中面临的挑战、劣势或不足"></textarea>
+                            </div>
+                            
+                            <!-- 可用资源 -->
+                            <div class="form-group md:col-span-2">
+                                <label for="resources" class="block text-sm font-medium text-gray-700 mb-2">可用资源与能力</label>
+                                <textarea id="resources" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请描述您拥有的资源、渠道、技术能力等"></textarea>
+                            </div>
+                            
+                            <!-- 经营目标 -->
+                            <div class="form-group md:col-span-2">
+                                <label for="goals" class="block text-sm font-medium text-gray-700 mb-2">经营目标与期望</label>
+                                <textarea id="goals" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请描述您的业务目标、市场期望或希望解决的问题"></textarea>
+                            </div>
+                            
+                            <!-- 文件上传区 -->
+                            <div class="form-group md:col-span-2">
+                                <label for="file-upload" class="block text-sm font-medium text-gray-700 mb-2">上传行业报告/数据文件（可选）</label>
+                                <div class="flex items-center gap-4">
+                                    <input type="file" id="file-upload" accept=".pdf,.docx,.xlsx,.csv" class="text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary/10 file:text-primary hover:file:bg-primary/20">
+                                    <div id="upload-progress" class="hidden text-sm text-primary">
+                                        <i class="fa fa-spinner fa-spin"></i> 上传中...
+                                    </div>
+                                </div>
+                                <p class="mt-1 text-xs text-gray-500">支持PDF、Word、Excel、CSV格式，最大5MB</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 启动分析按钮 -->
+                        <div class="mt-8 text-center">
+                            <button id="start-analysis" onclick="validateAndSubmit()" class="bg-primary hover:bg-primary/90 text-white font-medium px-8 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 mx-auto">
+                                <i class="fa fa-play-circle"></i> 启动智能分析
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 2. 分析进度与嵌入交互区 -->
+                    <div class="analysis-section p-6 md:p-8 bg-white">
+                        <div id="analysis-progress" class="hidden">
+                            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                                <i class="fa fa-spinner fa-spin text-primary"></i> 分析进行中
+                            </h3>
+                            <div class="stepper max-w-2xl mx-auto">
+                                <div class="step active" id="step1">1. 市场数据采集</div>
+                                <div class="step" id="step2">2. 消费者行为分析</div>
+                                <div class="step" id="step3">3. 竞争格局检测</div>
+                                <div class="step" id="step4">4. 策略手册生成</div>
+                            </div>
+                            
+                            <!-- Dify 嵌入窗口容器 -->
+                            <div id="dify-embed-container" class="mt-8 rounded-xl overflow-hidden shadow-lg border border-gray-200" style="height: 600px;"></div>
+                        </div>
+                        
+                        <!-- 3. 报告展示与导出区 -->
+                        <div id="report-section" class="hidden">
+                            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                                <i class="fa fa-file-text text-primary"></i> 智能分析报告
+                            </h3>
+                            
+                            <!-- 报告可视化图表 -->
+                            <div class="chart-container grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                <div id="market-trend-chart" class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 h-64 flex items-center justify-center">
+                                    <img src="https://picsum.photos/id/237/600/300" alt="市场趋势图表" class="max-h-full">
+                                </div>
+                                <div id="competitor-chart" class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 h-64 flex items-center justify-center">
+                                    <img src="https://picsum.photos/id/239/600/300" alt="竞争格局图表" class="max-h-full">
+                                </div>
+                            </div>
+                            
+                            <!-- 报告内容预览 -->
+                            <div id="report-content" class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-6">
+                                <h4 class="font-bold text-lg mb-3">市场进入策略分析报告</h4>
+                                <p class="text-neutral mb-4">基于您提供的业务信息，我们的智能体生成了以下关键分析结论...</p>
+                                <div class="text-sm text-gray-500 italic">报告内容预览 - 完整报告可通过下方按钮导出</div>
+                            </div>
+                            
+                            <!-- 导出按钮 -->
+                            <div class="export-buttons flex flex-wrap gap-4 justify-center">
+                                <button onclick="exportReport('pdf')" class="bg-white border border-gray-300 hover:border-primary text-dark font-medium px-6 py-2 rounded-lg shadow hover:shadow-md transition-all flex items-center gap-2">
+                                    <i class="fa fa-file-pdf-o text-red-500"></i> 导出 PDF
+                                </button>
+                                <button onclick="exportReport('ppt')" class="bg-white border border-gray-300 hover:border-primary text-dark font-medium px-6 py-2 rounded-lg shadow hover:shadow-md transition-all flex items-center gap-2">
+                                    <i class="fa fa-file-powerpoint-o text-orange-500"></i> 导出 PPT
+                                </button>
+                                <button onclick="exportReport('json')" class="bg-white border border-gray-300 hover:border-primary text-dark font-medium px-6 py-2 rounded-lg shadow hover:shadow-md transition-all flex items-center gap-2">
+                                    <i class="fa fa-file-code-o text-green-500"></i> 导出数据
+                                </button>
+                                <button onclick="shareReport()" class="bg-white border border-gray-300 hover:border-primary text-dark font-medium px-6 py-2 rounded-lg shadow hover:shadow-md transition-all flex items-center gap-2">
+                                    <i class="fa fa-share-alt text-blue-500"></i> 分享报告
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 竞争力展示 -->
+        <section class="py-16 md:py-20 bg-light">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">平台竞争力</h2>
+                    <p class="text-neutral max-w-2xl mx-auto">相比传统分析工具，我们的智能分析平台具有显著优势</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- 优势1 -->
+                    <div class="flex flex-col items-center text-center p-6 bg-white rounded-xl shadow-card hover:shadow-card-hover card-transition">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                            <i class="fa fa-bolt text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">效率提升80%</h3>
+                        <p class="text-neutral">传统需要数天的市场分析工作，智能体可在数小时内完成，大幅节省时间成本</p>
+                    </div>
+
+                    <!-- 优势2 -->
+                    <div class="flex flex-col items-center text-center p-6 bg-white rounded-xl shadow-card hover:shadow-card-hover card-transition">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                            <i class="fa fa-crosshairs text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">精准度更高</h3>
+                        <p class="text-neutral">融合多源数据与AI算法，分析结果准确率比传统方法提升35%以上</p>
+                    </div>
+
+                    <!-- 优势3 -->
+                    <div class="flex flex-col items-center text-center p-6 bg-white rounded-xl shadow-card hover:shadow-card-hover card-transition">
+                        <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                            <i class="fa fa-code-fork text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">全流程覆盖</h3>
+                        <p class="text-neutral">从数据采集、分析到策略生成，提供端到端解决方案，无需切换多个工具</p>
+                    </div>
+                </div>
+
+                <!-- 视频展示 -->
+                <div class="mt-16 bg-white rounded-2xl p-8 shadow-inner">
+                    <h3 class="text-2xl font-bold text-center mb-8">智能体功能演示</h3>
+                    <div class="aspect-video bg-dark/90 rounded-xl overflow-hidden relative flex items-center justify-center">
+                        <img src="https://picsum.photos/id/192/1200/675" alt="功能演示视频封面" class="w-full h-full object-cover opacity-60">
+                        <button class="absolute w-20 h-20 bg-primary rounded-full flex items-center justify-center text-white shadow-lg hover:bg-primary/90 transition-colors">
+                            <i class="fa fa-play text-2xl"></i>
+                        </button>
+                        <p class="absolute bottom-6 left-6 text-white font-medium">观看智能体如何在3分钟内完成市场分析</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 智能体交互模块 -->
+        <section id="agent" class="py-16 md:py-20 bg-gradient-to-b from-light to-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">与智能体交互</h2>
+                    <p class="text-neutral max-w-2xl mx-auto">直接与我们的AI智能体对话，获取即时分析与建议</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                        <!-- Dify智能体嵌入 -->
+                        <iframe src="https://udify.app/chatbot/NFvmFTipEqF5hpaY" style="width: 100%; height: 100%; min-height: 600px" frameborder="0" allow="microphone" class="w-full"></iframe>
+                    </div>
+
+                    <div class="mt-8 bg-light p-6 rounded-xl text-center">
+                        <h4 class="font-semibold mb-2">可以这样向智能体提问</h4>
+                        <div class="flex flex-wrap justify-center gap-3 mt-4">
+                            <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm">美国市场蓝牙耳机需求分析</span>
+                            <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm">如何提高产品复购率</span>
+                            <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm">生成一份季度销售报告</span>
+                            <span class="px-4 py-2 bg-white rounded-full text-sm shadow-sm">竞争对手价格策略分析</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. 联系我们 -->
+        <section id="contact" class="py-16 md:py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">联系我们</h2>
+                    <p class="text-neutral mb-10 max-w-2xl mx-auto">
+                        如有任何疑问或需要定制化解决方案，欢迎联系我们的团队，我们将尽快回复您
+                    </p>
+
+                    <div class="bg-light rounded-2xl p-8 shadow-sm">
+                        <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">姓名</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请输入您的姓名">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请输入您的邮箱">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">留言</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请输入您的需求或疑问"></textarea>
+                            </div>
+                            <div class="md:col-span-2">
+                                <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium px-6 py-3 rounded-lg transition-colors">
+                                    发送留言
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center">
+                            <i class="fa fa-line-chart text-primary text-xl"></i>
+                        </div>
+                        <span class="text-xl font-bold">智析</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">AI驱动的业务智能分析平台，为企业提供全方位决策支持</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-weixin text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-linkedin text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">产品</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">功能介绍</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">解决方案</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">定价方案</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">更新日志</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">资源</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">帮助中心</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">使用教程</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">案例研究</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">博客文章</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">公司</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">关于我们</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">联系我们</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">加入我们</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">隐私政策</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2025 智析科技 版权所有 | 京ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            if (mobileMenu.classList.contains('invisible')) {
+                mobileMenu.classList.remove('invisible', 'opacity-0', '-translate-y-full');
+                mobileMenu.classList.add('visible', 'opacity-100', 'translate-y-0');
+                menuBtn.innerHTML = '<i class="fa fa-times text-xl"></i>';
+            } else {
+                mobileMenu.classList.add('invisible', 'opacity-0', '-translate-y-full');
+                mobileMenu.classList.remove('visible', 'opacity-100', 'translate-y-0');
+                menuBtn.innerHTML = '<i class="fa fa-bars text-xl"></i>';
+            }
+        });
+
+        // 功能模块展开/收起
+        document.querySelectorAll('.feature-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const targetId = header.getAttribute('data-target');
+                const content = document.getElementById(`${targetId}Content`);
+                const icon = document.getElementById(`${targetId}Icon`);
+                
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow');
+                navbar.classList.remove('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow');
+                navbar.classList.add('shadow-sm');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                if (!mobileMenu.classList.contains('invisible')) {
+                    mobileMenu.classList.add('invisible', 'opacity-0', '-translate-y-full');
+                    mobileMenu.classList.remove('visible', 'opacity-100', 'translate-y-0');
+                    menuBtn.innerHTML = '<i class="fa fa-bars text-xl"></i>';
+                }
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 文件上传进度模拟
+        document.getElementById('file-upload').addEventListener('change', function() {
+            if (this.files.length > 0) {
+                const progressDiv = document.getElementById('upload-progress');
+                progressDiv.classList.remove('hidden');
+                
+                // 模拟上传进度
+                setTimeout(() => {
+                    progressDiv.innerHTML = '<i class="fa fa-check"></i> 上传完成';
+                }, 2000);
+            }
+        });
+
+        // 表单验证与提交
+        function validateAndSubmit() {
+            // 基本验证
+            const businessStage = document.getElementById('business-stage').value;
+            const industry = document.getElementById('industry-select').value;
+            const region = document.getElementById('region-select').value;
+            const targetProducts = document.getElementById('target-products').value;
+            const goals = document.getElementById('goals').value;
+            const targetMarkets = Array.from(document.querySelectorAll('input[name="target-market"]:checked'));
+            
+            // 简单验证
+            if (!targetProducts) {
+                alert('请输入目标产品信息');
+                return;
+            }
+            
+            if (targetMarkets.length === 0) {
+                alert('请至少选择一个目标市场');
+                return;
+            }
+            
+            if (!goals) {
+                alert('请描述您的经营目标');
+                return;
+            }
+            
+            // 显示进度区域
+            document.getElementById('analysis-progress').classList.remove('hidden');
+            
+            // 滚动到进度区域
+            document.getElementById('analysis-progress').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            // 模拟分析步骤
+            simulateAnalysisSteps();
+            
+            // 初始化Dify嵌入配置
+            initDifyEmbed();
+        }
+
+        // 模拟分析步骤进度
+        function simulateAnalysisSteps() {
+            // 步骤1完成
+            setTimeout(() => {
+                document.getElementById('step1').classList.remove('active');
+                document.getElementById('step1').classList.add('completed');
+                document.getElementById('step2').classList.add('active');
+                
+                // 步骤2完成
+                setTimeout(() => {
+                    document.getElementById('step2').classList.remove('active');
+                    document.getElementById('step2').classList.add('completed');
+                    document.getElementById('step3').classList.add('active');
+                    
+                    // 步骤3完成
+                    setTimeout(() => {
+                        document.getElementById('step3').classList.remove('active');
+                        document.getElementById('step3').classList.add('completed');
+                        document.getElementById('step4').classList.add('active');
+                        
+                        // 所有步骤完成，显示报告
+                        setTimeout(() => {
+                            document.getElementById('step4').classList.remove('active');
+                            document.getElementById('step4').classList.add('completed');
+                            document.getElementById('analysis-progress').classList.add('hidden');
+                            document.getElementById('report-section').classList.remove('hidden');
+                        }, 2000);
+                    }, 3000);
+                }, 3000);
+            }, 3000);
+        }
+
+        // 初始化Dify嵌入配置
+        function initDifyEmbed() {
+            // 1. 从前端表单/存储中获取用户输入的 Agent 所需参数
+            const userInputs = {
+                business_stage: document.getElementById('business-stage').value, // 成长期/成熟期等
+                target_markets: Array.from(document.querySelectorAll('input[name="target-market"]:checked')).map(el => el.value), // 多选市场
+                strengths: document.getElementById('strengths').value, // 优势描述（长文本）
+                weaknesses: document.getElementById('weaknesses').value, // 劣势描述
+                resources: document.getElementById('resources').value, // 资源与能力
+                goals: document.getElementById('goals').value, // 经营目标
+                target_products: document.getElementById('target-products').value, // 目标产品
+                industry: document.getElementById('industry-select').value, // 行业模板（消费电子/服饰等）
+                region: document.getElementById('region-select').value // 地区模板（北美/欧洲等）
+            };
+
+            // 2. 配置 Dify 嵌入参数（适配 Agent 流程）
+            window.difyChatbotConfig = {
+                token: 'YOUR_DIFY_APP_TOKEN', // 从 Dify 应用中获取
+                baseUrl: 'https://your-dify-deployment-url.com', // 自定义部署域名或官方地址
+                isDev: false, // 生产环境设为 false
+                // 样式定制（与业务网站品牌风格统一）
+                containerProps: {
+                    style: {
+                        backgroundColor: '#165DFF', // 品牌主色
+                        width: '100%',
+                        height: '100%',
+                        borderRadius: '0.5rem',
+                        boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                        transition: 'all 0.3s ease'
+                    },
+                    className: 'custom-dify-container' // 自定义 CSS 类名
+                },
+                // 交互配置（允许拖拽）
+                draggable: false,
+                // 系统变量（传递用户/会话标识，用于权限和历史记录）
+                systemVariables: {
+                    user_id: 'current-user-123', // 业务系统中的用户 ID
+                    conversation_id: generateUUID(), // 生成唯一对话 ID
+                    knowledge_base_id: 'kb-xxx-xxx' // 关联的知识库 ID（由后端返回）
+                },
+                // Agent 核心业务参数（从表单获取）
+                inputs: userInputs,
+                // 可选：回调函数（监听嵌入窗口状态）
+                onReady: () => {
+                    console.log('Dify 嵌入窗口已就绪');
+                    // 可在此处触发 Agent 流程启动（如调用后端 API）
+                    triggerAgentAnalysis(userInputs);
+                },
+                onMessage: (message) => {
+                    console.log('收到 Agent 消息：', message);
+                    // 处理 Agent 返回的中间结果（如步骤进度、需补充的参数）
+                    handleAgentMessage(message);
+                }
+            };
+
+            // 3. 加载 Dify 嵌入脚本
+            const script = document.createElement('script');
+            script.src = `${window.difyChatbotConfig.baseUrl}/embed.js`;
+            script.async = true;
+            
+            // 将嵌入内容挂载到指定容器
+            script.onload = function() {
+                if (window.DifyChatbot) {
+                    const container = document.getElementById('dify-embed-container');
+                    window.DifyChatbot.mount(container, window.difyChatbotConfig);
+                }
+            };
+            
+            document.body.appendChild(script);
+        }
+
+        // 辅助函数：生成唯一对话 ID
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // 辅助函数：触发后端 Agent 分析流程
+        function triggerAgentAnalysis(inputs) {
+            fetch('/api/trigger-agent-analysis', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    inputs: inputs,
+                    user_id: window.difyChatbotConfig.systemVariables.user_id,
+                    conversation_id: window.difyChatbotConfig.systemVariables.conversation_id
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    console.log('智能分析已启动');
+                }
+            })
+            .catch(error => {
+                console.error('启动分析失败:', error);
+            });
+        }
+
+        // 辅助函数：处理 Agent 返回消息
+        function handleAgentMessage(message) {
+            // 可以根据消息内容更新UI或执行其他操作
+            if (message.type === 'status_update') {
+                console.log('分析状态更新:', message.content);
+            }
+        }
+
+        // 报告导出功能
+        function exportReport(format) {
+            const loadingText = {
+                'pdf': '<i class="fa fa-spinner fa-spin"></i> 正在生成PDF报告...',
+                'ppt': '<i class="fa fa-spinner fa-spin"></i> 正在生成PPT报告...',
+                'json': '<i class="fa fa-spinner fa-spin"></i> 正在准备数据导出...'
+            };
+            
+            const buttons = document.querySelectorAll('.export-buttons button');
+            buttons.forEach(btn => btn.disabled = true);
+            
+            const activeButton = document.querySelector(`button[onclick="exportReport('${format}')"]`);
+            const originalText = activeButton.innerHTML;
+            activeButton.innerHTML = loadingText[format];
+            
+            // 模拟导出过程
+            setTimeout(() => {
+                activeButton.innerHTML = `<i class="fa fa-check"></i> 导出成功`;
+                
+                // 重置按钮状态
+                setTimeout(() => {
+                    activeButton.innerHTML = originalText;
+                    buttons.forEach(btn => btn.disabled = false);
+                }, 2000);
+            }, 2000);
+        }
+
+        // 报告分享功能
+        function shareReport() {
+            alert('报告分享链接已复制到剪贴板');
+        }
+    </script>
+
+
+</body></html>
