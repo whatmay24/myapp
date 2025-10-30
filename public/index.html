@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>智析 - 业务智能分析平台</title>
+    <title>BITell - 跨境电商全球市场智能分析平台</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <script>
@@ -87,7 +87,7 @@
 function shareReport() {
     // 获取报告数据
     const reportTitle = "业务分析报告";
-    const reportText = "我通过智析平台生成了一份业务分析报告，供您参考。";
+    const reportText = "我通过BITell平台生成了一份业务分析报告，供您参考。";
     const reportUrl = window.location.href; // 实际项目中可以是报告的唯一访问URL
     
     // 检查浏览器是否支持Web Share API
@@ -235,7 +235,7 @@ function fallbackShare(url) {
                     <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
                         <i class="fa fa-line-chart text-white text-xl"></i>
                     </div>
-                    <span class="text-xl font-bold text-dark">智析</span>
+                    <span class="text-xl font-bold text-dark">BITell</span>
                 </a>
 
                 <!-- 桌面端导航 -->
@@ -243,7 +243,6 @@ function fallbackShare(url) {
                     <a href="#home" class="text-dark font-medium hover:text-primary transition-colors">首页</a>
                     <a href="#solutions" class="text-neutral font-medium hover:text-primary transition-colors">解决方案</a>
                     <a href="#features" class="text-neutral font-medium hover:text-primary transition-colors">功能介绍</a>
-                    <a href="#parameters" class="text-neutral font-medium hover:text-primary transition-colors">参数配置</a>
                     <a href="#agent" class="text-neutral font-medium hover:text-primary transition-colors">智能体交互</a>
                     <a href="#contact" class="text-neutral font-medium hover:text-primary transition-colors">联系我们</a>
                 </nav>
@@ -261,7 +260,6 @@ function fallbackShare(url) {
                 <a href="#home" class="block py-2 text-dark font-medium hover:text-primary transition-colors">首页</a>
                 <a href="#solutions" class="block py-2 text-neutral font-medium hover:text-primary transition-colors">解决方案</a>
                 <a href="#features" class="block py-2 text-neutral font-medium hover:text-primary transition-colors">功能介绍</a>
-                <a href="#parameters" class="block py-2 text-neutral font-medium hover:text-primary transition-colors">参数配置</a>
                 <a href="#agent" class="block py-2 text-neutral font-medium hover:text-primary transition-colors">智能体交互</a>
                 <a href="#contact" class="block py-2 text-neutral font-medium hover:text-primary transition-colors">联系我们</a>
             </div>
@@ -290,27 +288,15 @@ function fallbackShare(url) {
                                 <i class="fa fa-book"></i> 了解功能详情
                             </a>
                         </div>
-
-                        <!-- 信任标志 -->
-                        <div class="mt-12">
-                            <p class="text-sm text-neutral mb-4">受到行业领先企业的信任</p>
-                            <div class="flex flex-wrap gap-8 items-center opacity-70">
-                                <div class="text-dark/60 font-semibold">企业A</div>
-                                <div class="text-dark/60 font-semibold">企业B</div>
-                                <div class="text-dark/60 font-semibold">企业C</div>
-                                <div class="text-dark/60 font-semibold">企业D</div>
-                            </div>
-                        </div>
-                    </div>
-
+                        
                     <!-- 主视觉图 -->
                     <div class="w-full lg:w-1/2">
                         <div class="relative rounded-2xl overflow-hidden shadow-2xl transform hover:scale-[1.02] transition-transform">
                             <img src="https://picsum.photos/id/180/800/600" alt="业务数据分析仪表盘展示" class="w-full h-auto">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end">
                                 <div class="p-6 text-white">
-                                    <p class="font-medium">智能分析仪表盘</p>
-                                    <p class="text-sm opacity-90">实时数据可视化与洞察展示</p>
+                                    <p class="font-medium">智能分析</p>
+                                    <p class="text-sm opacity-90">实时数据洞察展示</p>
                                 </div>
                             </div>
                         </div>
@@ -565,195 +551,6 @@ function fallbackShare(url) {
             </div>
         </section>
 
-        <!-- 4. 参数配置与分析流程区 -->
-        <section id="parameters" class="py-16 md:py-20 bg-white">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">配置分析参数</h2>
-                    <p class="text-neutral max-w-2xl mx-auto">填写业务信息，智能体将基于您的具体情况生成定制化分析报告</p>
-                </div>
-
-                <div class="max-w-4xl mx-auto bg-light rounded-2xl shadow-lg overflow-hidden">
-                    <!-- 1. 输入收集区 -->
-                    <div class="input-section p-6 md:p-8 border-b border-gray-200">
-                        <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
-                            <i class="fa fa-list-alt text-primary"></i> 业务信息填写
-                        </h3>
-                        
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <!-- 业务阶段选择 -->
-                            <div class="form-group">
-                                <label for="business-stage" class="block text-sm font-medium text-gray-700 mb-2">业务阶段</label>
-                                <select id="business-stage" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
-                                    <option value="startup">初创期</option>
-                                    <option value="growth" selected>成长期</option>
-                                    <option value="mature">成熟期</option>
-                                </select>
-                            </div>
-                            
-                            <!-- 行业选择 -->
-                            <div class="form-group">
-                                <label for="industry-select" class="block text-sm font-medium text-gray-700 mb-2">所属行业</label>
-                                <select id="industry-select" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
-                                    <option value="consumer-electronics">消费电子</option>
-                                    <option value="apparel">服饰鞋帽</option>
-                                    <option value="home-goods">家居用品</option>
-                                    <option value="beauty">美妆个护</option>
-                                    <option value="food">食品饮料</option>
-                                    <option value="other">其他行业</option>
-                                </select>
-                            </div>
-                            
-                            <!-- 目标地区选择 -->
-                            <div class="form-group">
-                                <label for="region-select" class="block text-sm font-medium text-gray-700 mb-2">目标地区</label>
-                                <select id="region-select" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors">
-                                    <option value="north-america">北美</option>
-                                    <option value="europe">欧洲</option>
-                                    <option value="asia">亚洲</option>
-                                    <option value="oceania">大洋洲</option>
-                                    <option value="south-america">南美</option>
-                                    <option value="africa">非洲</option>
-                                </select>
-                            </div>
-                            
-                            <!-- 目标产品 -->
-                            <div class="form-group">
-                                <label for="target-products" class="block text-sm font-medium text-gray-700 mb-2">目标产品</label>
-                                <input type="text" id="target-products" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="例如：无线蓝牙耳机、智能手表">
-                            </div>
-                            
-                            <!-- 目标市场（多选） -->
-                            <div class="form-group md:col-span-2">
-                                <label class="block text-sm font-medium text-gray-700 mb-2">重点关注市场</label>
-                                <div class="flex flex-wrap gap-4">
-                                    <label class="inline-flex items-center gap-2">
-                                        <input type="checkbox" name="target-market" value="usa" class="rounded text-primary focus:ring-primary"> 美国
-                                    </label>
-                                    <label class="inline-flex items-center gap-2">
-                                        <input type="checkbox" name="target-market" value="canada" class="rounded text-primary focus:ring-primary"> 加拿大
-                                    </label>
-                                    <label class="inline-flex items-center gap-2">
-                                        <input type="checkbox" name="target-market" value="eu" class="rounded text-primary focus:ring-primary"> 欧洲
-                                    </label>
-                                    <label class="inline-flex items-center gap-2">
-                                        <input type="checkbox" name="target-market" value="jp" class="rounded text-primary focus:ring-primary"> 日本
-                                    </label>
-                                    <label class="inline-flex items-center gap-2">
-                                        <input type="checkbox" name="target-market" value="cn" class="rounded text-primary focus:ring-primary"> 中国
-                                    </label>
-                                    <label class="inline-flex items-center gap-2">
-                                        <input type="checkbox" name="target-market" value="au" class="rounded text-primary focus:ring-primary"> 澳大利亚
-                                    </label>
-                                </div>
-                            </div>
-                            
-                            <!-- 企业优势 -->
-                            <div class="form-group md:col-span-2">
-                                <label for="strengths" class="block text-sm font-medium text-gray-700 mb-2">企业优势与核心竞争力</label>
-                                <textarea id="strengths" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请描述您的产品或服务的核心优势、技术壁垒、资源优势等"></textarea>
-                            </div>
-                            
-                            <!-- 企业劣势 -->
-                            <div class="form-group md:col-span-2">
-                                <label for="weaknesses" class="block text-sm font-medium text-gray-700 mb-2">面临的挑战与劣势</label>
-                                <textarea id="weaknesses" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请描述您在市场竞争中面临的挑战、劣势或不足"></textarea>
-                            </div>
-                            
-                            <!-- 可用资源 -->
-                            <div class="form-group md:col-span-2">
-                                <label for="resources" class="block text-sm font-medium text-gray-700 mb-2">可用资源与能力</label>
-                                <textarea id="resources" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请描述您拥有的资源、渠道、技术能力等"></textarea>
-                            </div>
-                            
-                            <!-- 经营目标 -->
-                            <div class="form-group md:col-span-2">
-                                <label for="goals" class="block text-sm font-medium text-gray-700 mb-2">经营目标与期望</label>
-                                <textarea id="goals" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="请描述您的业务目标、市场期望或希望解决的问题"></textarea>
-                            </div>
-                            
-                            <!-- 文件上传区 -->
-                            <div class="form-group md:col-span-2">
-                                <label for="file-upload" class="block text-sm font-medium text-gray-700 mb-2">上传行业报告/数据文件（可选）</label>
-                                <div class="flex items-center gap-4">
-                                    <input type="file" id="file-upload" accept=".pdf,.docx,.xlsx,.csv" class="text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary/10 file:text-primary hover:file:bg-primary/20">
-                                    <div id="upload-progress" class="hidden text-sm text-primary">
-                                        <i class="fa fa-spinner fa-spin"></i> 上传中...
-                                    </div>
-                                </div>
-                                <p class="mt-1 text-xs text-gray-500">支持PDF、Word、Excel、CSV格式，最大5MB</p>
-                            </div>
-                        </div>
-                        
-                        <!-- 启动分析按钮 -->
-                        <div class="mt-8 text-center">
-                            <button id="start-analysis" onclick="validateAndSubmit()" class="bg-primary hover:bg-primary/90 text-white font-medium px-8 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 mx-auto">
-                                <i class="fa fa-play-circle"></i> 启动智能分析
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- 2. 分析进度与嵌入交互区 -->
-                    <div class="analysis-section p-6 md:p-8 bg-white">
-                        <div id="analysis-progress" class="hidden">
-                            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
-                                <i class="fa fa-spinner fa-spin text-primary"></i> 分析进行中
-                            </h3>
-                            <div class="stepper max-w-2xl mx-auto">
-                                <div class="step active" id="step1">1. 市场数据采集</div>
-                                <div class="step" id="step2">2. 消费者行为分析</div>
-                                <div class="step" id="step3">3. 竞争格局检测</div>
-                                <div class="step" id="step4">4. 策略手册生成</div>
-                            </div>
-                            
-                            <!-- Dify 嵌入窗口容器 -->
-                            <div id="dify-embed-container" class="mt-8 rounded-xl overflow-hidden shadow-lg border border-gray-200" style="height: 600px;"></div>
-                        </div>
-                        
-                        <!-- 3. 报告展示与导出区 -->
-                        <div id="report-section" class="hidden">
-                            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
-                                <i class="fa fa-file-text text-primary"></i> 智能分析报告
-                            </h3>
-                            
-                            <!-- 报告可视化图表 -->
-                            <div class="chart-container grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                                <div id="market-trend-chart" class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 h-64 flex items-center justify-center">
-                                    <img src="https://picsum.photos/id/237/600/300" alt="市场趋势图表" class="max-h-full">
-                                </div>
-                                <div id="competitor-chart" class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 h-64 flex items-center justify-center">
-                                    <img src="https://picsum.photos/id/239/600/300" alt="竞争格局图表" class="max-h-full">
-                                </div>
-                            </div>
-                            
-                            <!-- 报告内容预览 -->
-                            <div id="report-content" class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-6">
-                                <h4 class="font-bold text-lg mb-3">市场进入策略分析报告</h4>
-                                <p class="text-neutral mb-4">基于您提供的业务信息，我们的智能体生成了以下关键分析结论...</p>
-                                <div class="text-sm text-gray-500 italic">报告内容预览 - 完整报告可通过下方按钮导出</div>
-                            </div>
-                            
-                            <!-- 导出按钮 -->
-                            <div class="export-buttons flex flex-wrap gap-4 justify-center">
-                                <button onclick="exportReport('pdf')" class="bg-white border border-gray-300 hover:border-primary text-dark font-medium px-6 py-2 rounded-lg shadow hover:shadow-md transition-all flex items-center gap-2">
-                                    <i class="fa fa-file-pdf-o text-red-500"></i> 导出 PDF
-                                </button>
-                                <button onclick="exportReport('ppt')" class="bg-white border border-gray-300 hover:border-primary text-dark font-medium px-6 py-2 rounded-lg shadow hover:shadow-md transition-all flex items-center gap-2">
-                                    <i class="fa fa-file-powerpoint-o text-orange-500"></i> 导出 PPT
-                                </button>
-                                <button onclick="exportReport('json')" class="bg-white border border-gray-300 hover:border-primary text-dark font-medium px-6 py-2 rounded-lg shadow hover:shadow-md transition-all flex items-center gap-2">
-                                    <i class="fa fa-file-code-o text-green-500"></i> 导出数据
-                                </button>
-                                <button onclick="shareReport()" class="bg-white border border-gray-300 hover:border-primary text-dark font-medium px-6 py-2 rounded-lg shadow hover:shadow-md transition-all flex items-center gap-2">
-                                    <i class="fa fa-share-alt text-blue-500"></i> 分享报告
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- 5. 竞争力展示 -->
         <section class="py-16 md:py-20 bg-light">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -768,8 +565,8 @@ function fallbackShare(url) {
                         <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
                             <i class="fa fa-bolt text-primary text-2xl"></i>
                         </div>
-                        <h3 class="text-xl font-bold mb-3">效率提升80%</h3>
-                        <p class="text-neutral">传统需要数天的市场分析工作，智能体可在数小时内完成，大幅节省时间成本</p>
+                        <h3 class="text-xl font-bold mb-3">效率提升</h3>
+                        <p class="text-neutral">传统需要数天的市场分析工作，智能体可在几分钟内完成，大幅节省时间成本</p>
                     </div>
 
                     <!-- 优势2 -->
@@ -778,7 +575,7 @@ function fallbackShare(url) {
                             <i class="fa fa-crosshairs text-primary text-2xl"></i>
                         </div>
                         <h3 class="text-xl font-bold mb-3">精准度更高</h3>
-                        <p class="text-neutral">融合多源数据与AI算法，分析结果准确率比传统方法提升35%以上</p>
+                        <p class="text-neutral">融合多源数据与AI算法，分析结果准确率大幅提高</p>
                     </div>
 
                     <!-- 优势3 -->
@@ -791,17 +588,7 @@ function fallbackShare(url) {
                     </div>
                 </div>
 
-                <!-- 视频展示 -->
-                <div class="mt-16 bg-white rounded-2xl p-8 shadow-inner">
-                    <h3 class="text-2xl font-bold text-center mb-8">智能体功能演示</h3>
-                    <div class="aspect-video bg-dark/90 rounded-xl overflow-hidden relative flex items-center justify-center">
-                        <img src="https://picsum.photos/id/192/1200/675" alt="功能演示视频封面" class="w-full h-full object-cover opacity-60">
-                        <button class="absolute w-20 h-20 bg-primary rounded-full flex items-center justify-center text-white shadow-lg hover:bg-primary/90 transition-colors">
-                            <i class="fa fa-play text-2xl"></i>
-                        </button>
-                        <p class="absolute bottom-6 left-6 text-white font-medium">观看智能体如何在3分钟内完成市场分析</p>
-                    </div>
-                </div>
+
             </div>
         </section>
 
@@ -816,7 +603,7 @@ function fallbackShare(url) {
                 <div class="max-w-4xl mx-auto">
                     <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
                         <!-- Dify智能体嵌入 -->
-                        <iframe src="https://udify.app/chatbot/NFvmFTipEqF5hpaY" style="width: 100%; height: 100%; min-height: 600px" frameborder="0" allow="microphone" class="w-full"></iframe>
+                        <iframe src="https://udify.app/chatbot/jm5h8jo47S86flx5" style="width: 100%; height: 100%; min-height: 700px" frameborder="0" allow="microphone"></iframe>
                     </div>
 
                     <div class="mt-8 bg-light p-6 rounded-xl text-center">
@@ -876,7 +663,7 @@ function fallbackShare(url) {
                         <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center">
                             <i class="fa fa-line-chart text-primary text-xl"></i>
                         </div>
-                        <span class="text-xl font-bold">智析</span>
+                        <span class="text-xl font-bold">BITell</span>
                     </div>
                     <p class="text-gray-400 mb-4">AI驱动的业务智能分析平台，为企业提供全方位决策支持</p>
                     <div class="flex gap-4">
@@ -918,7 +705,7 @@ function fallbackShare(url) {
             </div>
             
             <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
-                <p>© 2025 智析科技 版权所有 | 京ICP备12345678号</p>
+                <p>© 2025 BITell科技 版权所有 | 京ICP备12345678号</p>
             </div>
         </div>
     </footer>

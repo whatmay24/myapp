@@ -17,7 +17,7 @@ const __dirname = path.dirname(__filename);
 app.use(express.static(path.join(__dirname, "public")));
 
 // ⚠️ 替换为你的 Dify API Key
-const DIFY_API_KEY = "YOUR_DIFY_API_KEY";
+const DIFY_API_KEY = "app-OWJRNchPe8h3ZccLXZ5tZ7hY";
 
 // 内存存储最近一次分析结果
 let lastAnalysisResult = {
